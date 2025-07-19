@@ -1,0 +1,64 @@
+$size: 120px;
+
+.image-input-container{
+    position: relative;
+    min-width: $size;
+    min-height: $size;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background-repeat: no-repeat;
+    background-position: center; 
+    background-size: cover;
+    &:hover{
+        .default-icon{
+            filter: brightness(1.15);
+            svg{
+                scale: 1.1;
+            }
+        }
+    }
+    .default-icon{
+        top: 0;
+        left: 0;
+        position: absolute;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        background-color:#99c9ff;
+        transition: filter 100ms;
+        background-image:
+            radial-gradient(at 37% 93%, hsla(329,87%,73%,1) 0px, transparent 50%),
+            radial-gradient(at 72% 94%, hsla(349,82%,63%,1) 0px, transparent 50%),
+            radial-gradient(at 51% 30%, hsla(238,91%,77%,1) 0px, transparent 50%),
+            radial-gradient(at 32% 32%, hsla(249,76%,68%,1) 0px, transparent 50%);
+        svg{
+            fill:white;
+            transition: scale 100ms;
+            filter: drop-shadow(0 4px 20px rgb(47, 45, 45));
+        }
+    }
+    input[type=file]{
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+    }
+    .circle-icon{
+        position: absolute;
+        right: 0;
+        top: 0;
+        z-index: 30;
+        display: flex;
+        aspect-ratio: 1 / 1;
+        border-radius: 50%;
+        background: rgb(229 231 235);
+        padding: .5rem;
+        svg{
+            aspect-ratio: 1;
+            fill:#6b7280;
+        }
+    }
+}

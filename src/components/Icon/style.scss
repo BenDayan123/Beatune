@@ -1,0 +1,93 @@
+@use "../styles/theme" as *;
+
+$themes: (
+    light: (
+        color: #313032,
+        active: #fff
+    ),
+    dark: (
+        color: #fff,
+        active: #fff
+    ),
+);
+// #1db954
+
+.icon--container{
+    position: relative;
+    display: grid;
+    place-items: center;
+    // background-color: red;
+    aspect-ratio: 1;
+    border-radius: 5px;
+    z-index: 99959;
+    padding: 5px;
+    transition: all 300ms;
+    cursor: pointer;
+    @include themify($themes){
+        .icon{
+            fill: themed("color");
+        }
+        &.active{
+            .icon{
+                fill: themed("active");
+            }
+        }
+    }
+    .hover-menu{
+        opacity: 0;
+        box-shadow: 0 6px 13px 0px #00000076;
+        position: absolute;
+        border-radius: 5px;
+        background: #0a0a0a;
+        color:#fff;
+        padding: 10px 1em;
+        font-size: .7em;
+        top:-10px;    
+        left: 50%;
+        transform: translate(-50%, -100%);
+        z-index: 99999;
+        transition: all $duration;
+    }
+    .icon{
+        opacity: .6;
+        transition: all $duration;
+        z-index: 40;
+    }
+    &:hover{
+        .hover-menu, .icon{
+            opacity: 1;
+        }
+    }
+    // &::after{
+    //     transition: all $duration;
+    //     position: absolute;
+    //     content: '';
+    //     opacity: 0;
+    //     width: 5px;
+    //     height: 5px;
+    //     border-radius: 50%;
+    //     bottom: 0;
+    //     left: 50%;
+    //     transform: translate(-50%, 150%);
+    // }
+    &.active{
+        background: #6940fa;
+        .icon{
+            opacity: 1;
+            fill: white;
+        }
+        // .circle-container{
+        //     border: 2px solid white;
+        //     .circle{
+        //         transform: translateY(0)
+        //     }
+        // }
+    }
+    &.disabled{
+        opacity: .3;
+        cursor: not-allowed;
+        .hover-menu{
+            display: none;
+        }
+    }
+}

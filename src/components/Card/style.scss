@@ -1,0 +1,283 @@
+@use "../styles/theme" as *;
+
+$themes: (
+    light: (
+      bg: white,
+      bg-hover: #fafafa,
+      title: #000000,
+      desc:#b3b3b3,
+    ),
+    dark: (
+      bg: #181818,
+      bg-hover:#282828,
+      title: #fff,
+      desc: #b3b3b3
+    ),
+);
+
+.card-slider-container{
+    position: relative;
+    // &:not(:has(.card)){
+    //     display: none;
+    // }
+    .slider-title{
+        text-transform: capitalize;
+    }
+    @include themify($themes){
+        .card{
+            .title{
+                transition: color $duration;
+                color: themed("title");
+            }
+        }
+        .slider-title{
+            transition: color $duration;
+            color: themed("title");
+        }
+    }
+    .card-slider{
+        margin: 1em 0;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px ,1fr));
+        grid-auto-rows: 1fr;
+        // overflow-x: hidden;
+        grid-gap: 15px;
+        // scroll-snap-type: x mandatory;
+    }
+    & > *{
+        scroll-margin: 10px;
+        // scroll-snap-align: start;
+    }
+    .arrow-icon{
+        margin: 0 10px;
+        cursor: pointer;
+        z-index: 90;
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(218, 213, 213, 0.4);
+        top:50%;
+        width: 50px;
+        height: 50px;
+        transform: translateY(-50%);
+        transition: all 300ms;
+        &:hover{
+            filter: brightness(1.2);
+            scale: 1.1;
+        }
+        &.left{
+            left: 0;
+        }
+        &.right{
+            right: 0;
+        }
+    }
+}
+
+.card{
+    position: relative;
+    padding: .7em;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 3px solid transparent;
+    transition: all $duration;
+    isolation: isolate;
+    cursor: pointer;
+    height: 100%;
+    gap: 10px;
+    outline: none;
+
+    @include themify($themes){
+        background: themed("bg");
+        &:hover{
+            background: themed("bg-hover");
+        }
+        #title{
+            transition: color $duration;
+            color: themed("title");
+        }
+        .description{
+            transition: color $duration;
+            color: themed("desc");
+        }
+    }
+    &:hover{
+        .image{
+            &::after{
+                opacity: 1;
+            }
+            .icon{
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .description{
+            &::after{
+                opacity: 0;
+            }
+        }
+    }
+    &:focus{
+        border-color: #1d90f5;
+        // border-color: #1d90f5;
+    }
+    .image{
+        position: relative;
+        flex: 1 1;
+        width: 100%;
+        max-height: 100%;
+        border-radius: 5px;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        margin-bottom: 10px;
+        &::after{
+            content: '';
+            opacity: 0;
+            transition: opacity 300ms;
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 65%;
+            background: linear-gradient(180deg, transparent, #000000d0);
+        }
+        &.round{
+            border-radius: 50%;
+            overflow: visible;
+            &::after{
+                display: none;
+            }
+        }
+        img{
+            border-radius: inherit;
+            max-width: 100%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .icon{
+            transition: all .3s ease;
+            filter: drop-shadow(0 8px 8px rgba(0,0,0,.3));
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            margin: 5px;
+            width: 30%;
+            height: 30%;
+            z-index: 11;
+            // fill: #1fdf64;
+            fill: #fff;
+            opacity: 0;
+            transform: translateY(15px);
+            &:hover{
+                scale: 1.1;
+            }
+        }
+
+    }
+    .content{
+        position: relative;
+        flex: 1 1;
+        resize: both;
+        .inline{
+            display: flex;
+            align-items: center;
+            gap: .3em;
+        }
+        .verified-icon{
+            aspect-ratio: 1;
+            width: 1em;   
+        }
+        #title{
+            overflow: hidden !important;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 1em;
+            margin-bottom: 5px;
+        }
+        .description{
+            $line: 18px;
+            position: relative;
+            text-align: left;
+            line-height: $line;
+            width: 100%;
+            text-overflow: ellipsis;
+            overflow: hidden !important;
+            max-height: $line * 3;
+            font-size: .8em;
+        }
+    }
+}
+
+.colorful_card{
+    grid-column: span 3;
+    position: relative;
+    // height: fit-content;
+    overflow: hidden;
+    padding: 1em;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    cursor: pointer;
+    justify-content: center;
+    gap: 1em;
+    border-radius: 10px;
+    &:hover{
+        .color-bg{
+            filter: brightness(.9)
+        }
+    }
+    *:not(.color-bg){
+        z-index: 30;
+    }
+    &::after{
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(transparent 0,rgba(0,0,0,.2) 100%);
+        z-index: 0;
+    }
+    .profile{
+        position: relative;
+        max-width: 30%;
+        max-height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        aspect-ratio: 1 / 1;
+        border: 3px solid white;
+    }
+    .color-bg{
+        position: absolute;
+        transition: all 200ms;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 0;
+        height: 100%;
+    }
+    .left-data{
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: .3em;
+        .type{
+            opacity: .6;
+        }
+        .title-container{
+            display: flex;
+            gap: .8em;
+            align-items: center;
+            .title{
+                font-size: 1.5em;
+                font-weight: 600;
+            }
+            .verified-icon{
+                width: 1em;
+                height: 1em;
+            }
+        }
+    }
+}

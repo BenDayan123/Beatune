@@ -1,0 +1,26 @@
+@use "../../styles/theme" as *;
+
+$themes: (
+    light: (
+      bg: #f7f7f7,
+      text: black
+    ),
+    dark: (
+      bg: #1d1d1d,
+      text: #fff
+    ),
+);
+
+
+.home-page{
+    padding: 2em;
+    overflow: auto;
+    #title{
+      margin-bottom: .5em;
+    }
+    @include themify($themes){
+        *{
+            color: themed("text");
+        }
+    }
+}
