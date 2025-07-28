@@ -11,17 +11,15 @@
 
 .notification{
     position: relative;
+    user-select: none;
     pointer-events: all;
     max-width: 25vw;
     cursor: pointer;
-    padding: 1rem 1.5rem;
-    background: #fafafa;
+    padding: .3rem 1.5rem;
+    background: #fafafa2d;
     box-shadow: 0 6px 12px 0 #a99f9f5c;
-    // backdrop-filter: blur(5px);
+    backdrop-filter: blur(8px);
     border-radius: 5px;
-    @include onDarkMode{
-        box-shadow: none;
-    }
     &.successful{
         @include NotificationColor(#20a779)
     }
@@ -41,15 +39,17 @@
     }
     .line{
         position: absolute;
+        margin:0;
         top:50%;
-        left: 5px;
+        left: 15px;
         transform: translateY(-50%);
-        width: 5px;
+        width: 4px;
         border-radius: 5px;
         height: 80%;
     }
     .title{
-        color: #282c36;
+        color:rgb(27, 25, 25);
+    
         font-size: 1em;
     }
     .description{
@@ -68,6 +68,12 @@
             width: 100%;
             height: 100%;
             fill:white;
+        }
+    }
+    @include onDarkMode{
+        box-shadow: none;
+        .title{
+            color: #d6d6d6;
         }
     }
 }

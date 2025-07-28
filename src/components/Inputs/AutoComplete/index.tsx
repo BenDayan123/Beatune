@@ -31,6 +31,7 @@ const AutoCompleteInput: React.FC<Props> = ({ ...rest }) => {
 
   const [isFocused, setFocus] = useState(false);
   const wrapperRef = useRef<any>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -52,11 +53,16 @@ const AutoCompleteInput: React.FC<Props> = ({ ...rest }) => {
     navigate(`/app/search/${query}/all`);
   };
 
+  const handleInputWrapClick = () => {
+    inputRef.current?.focus();
+  };
+
   return (
     <div ref={wrapperRef} className="auto-input-container">
-      <div className="input-wrap">
+      <div className="input-wrap" onClick={handleInputWrapClick}>
         <MdSearch className="search-icon" />
         <input
+          ref={inputRef}
           {...rest}
           placeholder="Search songs, artists etc..."
           value={search}

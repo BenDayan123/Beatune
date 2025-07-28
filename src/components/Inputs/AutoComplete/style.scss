@@ -18,7 +18,6 @@ $borderRadius: 10px;
     height: fit-content;
     position: relative;
     flex: .4;
-    // margin: 5px 15px;
 
     .input-wrap{ 
         @include themify($themes){

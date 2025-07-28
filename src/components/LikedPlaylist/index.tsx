@@ -30,7 +30,6 @@ const LikedPlaylistPage: React.FC = () => {
       <ColorfulBanner
         color={color}
         headerRef={header}
-        visiblePrecent={100}
         info={{
           image: Image,
           type: "Playlist",

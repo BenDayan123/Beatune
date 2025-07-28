@@ -1,18 +1,17 @@
 import React, { useState } from "react";
-// import { useAuth } from "../../hooks/useAuth";
-// import Backdrop from "../Backdrop";
-// import { Link } from "react-router-dom";
 import { DropDown, DropDownItem, DropDownMenu } from "../Dropdown";
 import {
   MdSettings,
   MdArrowBack,
   MdDarkMode,
   MdMeetingRoom,
-  MdQuiz,
 } from "react-icons/md";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTheme } from "../../hooks/useTheme";
 import { useAuth } from "../../hooks/useAuth";
+// import { useAuth } from "../../hooks/useAuth";
+// import Backdrop from "../Backdrop";
+// import { Link } from "react-router-dom";
 
 const UserProfile: React.FC = () => {
   const { user } = useAuth();
@@ -51,7 +50,6 @@ const UserProfile: React.FC = () => {
           <DropDownItem leftIcon={MdDarkMode} goToMenu="theme">
             Theme
           </DropDownItem>
-          <DropDownItem leftIcon={MdQuiz}>Help</DropDownItem>
           <DropDownItem
             leftIcon={MdMeetingRoom}
             className="danger"

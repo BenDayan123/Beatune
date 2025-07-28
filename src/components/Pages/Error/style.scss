@@ -21,32 +21,25 @@ $themes: (
     user-select: none;
     padding: 1em;
     @include set_load_animation();
-    gap: 1em;
+    gap: 0.5em;
     @include themify($themes){
-        .icon-container{
-            background: rgba(themed("color"), .2);
-            border: 3px solid themed("color");
-            svg{
-                fill: themed("color");
-            }
-        }
         #title{
             color: themed("color");
         }
         .text{
-            color: rgba(themed("color"), .5);
+            color: rgba(themed("color"), .7);
         }
     }
     .icon-container{
-        $size: 15em;
+        $size: 20em;
         width: $size;
         height: $size;
         border-radius: 50%;
-        padding: 2em;
-        svg{
+        .not_found{
             width: 100%;
             height: 100%;
         }
+
     }
     #title{
         text-align: center;

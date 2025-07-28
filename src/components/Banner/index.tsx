@@ -4,7 +4,7 @@ import Shadow from "./shadow";
 import "./style.scss";
 
 interface Props {
-  visiblePrecent: number;
+  visiblePrecent?: number;
   headerRef: React.LegacyRef<HTMLElement>;
   color: string;
   info: {
@@ -17,32 +17,34 @@ interface Props {
 
 const ColorfulBanner: React.FC<PropsWithChildren<Props>> = ({
   children,
-  visiblePrecent,
   headerRef,
   color,
   info,
+  visiblePrecent = 101,
 }) => {
   const { title, type, description, image } = info;
 
   return (
     <>
-      <header
-        className="sticky-banner"
-        style={{
-          opacity: (100 - visiblePrecent) / 100,
-          background: color ? color + "70" : "rgba(0, 0, 0, 0.5)",
-        }}
-      >
-        <MdPlayCircle className="play-icon" />
-        <h1 className="name">{title}</h1>
-      </header>
+      {visiblePrecent <= 100 && (
+        <header
+          className="sticky-banner"
+          style={{
+            opacity: Math.min((100 - visiblePrecent) / 100, 1),
+            background: color ? color + "70" : "rgba(0, 0, 0, 0.5)",
+          }}
+        >
+          <MdPlayCircle className="play-icon" />
+          <h1 className="name">{title}</h1>
+        </header>
+      )}
 
       <header
         ref={headerRef}
         className="banner"
         style={{
           background: color,
-          opacity: visiblePrecent / 100,
+          opacity: Math.min(visiblePrecent / 100, 1),
         }}
       >
         <div className="left-side">

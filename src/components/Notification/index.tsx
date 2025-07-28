@@ -1,6 +1,11 @@
 import React, { useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
-import { MdHelpOutline, MdCheckCircle, MdGppBad, MdError } from "react-icons/md";
+import {
+  MdHelpOutline,
+  MdCheckCircle,
+  MdGppBad,
+  MdError,
+} from "react-icons/md";
 import { INotification } from "../../hooks/useNotifications";
 import { useNotification, ACTIONS } from "../../hooks/useNotifications";
 import "./style.scss";
@@ -35,7 +40,6 @@ const Notification: React.FC<INotification> = ({
 
   return (
     <>
-      {/* <audio src={Sound} autoPlay></audio> */}
       <motion.div
         className={"notification " + type}
         initial="hidden"

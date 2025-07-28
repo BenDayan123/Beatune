@@ -83,6 +83,7 @@ $themes: (
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
+                cursor: pointer;
                 .groupTitle{
                     user-select: none;
                     color:#c2c1c6;
@@ -90,7 +91,6 @@ $themes: (
                     font-size: 0.8em;
                 }
                 .expand-icon{
-                    cursor: pointer;
                     fill: #c2c1c6;
                     // transition: all 200ms ease;
                     &:hover{
@@ -147,11 +147,11 @@ $themes: (
                     $hover_colors: (
                         light:(
                             text: $bg,
-                            background: #efebfd
+                            background: #dbd3f9
                         ),
                         dark:(
-                            text:#a6a3b7,
-                            background: #2a2247
+                            text:#ffffff,
+                            background: #382e5b
                         )
                     );
                     @include themify($hover_colors){

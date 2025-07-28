@@ -13,9 +13,10 @@ const HomePage: React.FC = () => {
   const sliderID = useId();
   const greetingText = useMemo(() => {
     const hours = new Date().getHours();
-    if (hours < 12) return "Good Morning ☀️";
-    if (hours < 18) return "Good Afternoon ⛅";
-    return "Good Evening 🌑";
+    if (hours >= 5 && hours < 12) return "Good Morning ☀️";
+    if (hours >= 12 && hours < 17) return "Good Afternoon ⛅";
+    if (hours >= 17 && hours < 21) return "Good Evening 🌆";
+    return "Good Night 🌑";
   }, []);
 
   const recentTracks = useQueries({

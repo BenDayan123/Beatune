@@ -53,7 +53,6 @@ const AlbumPage: React.FC = () => {
       <ColorfulBanner
         color={color}
         headerRef={header}
-        visiblePrecent={100}
         info={{
           image: image,
           type: "Album",

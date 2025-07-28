@@ -26,8 +26,8 @@ export function useArtist(id: string) {
 }
 
 const routes: RouteType[] = [
-  { path: "popular", text: "Popular" },
   { path: "albums", text: "Albums" },
+  { path: "popular", text: "Popular" },
   { path: "songs", text: "Songs" },
   { path: "about", text: "About" },
 ];
@@ -84,11 +84,11 @@ const ArtistPage: React.FC = () => {
         <Shadow color={color} />
         <div style={{ padding: "1.5em" }}>
           <Routes>
-            <Route path="albums" element={<AlbumsPage />} />
+            <Route path="/" element={<AlbumsPage />} />
+            <Route path="/albums" element={<AlbumsPage />} />
             <Route path="*" element={<h1>Other</h1>} />
           </Routes>
         </div>
-        {/* <TracksTable songs={data.songs} /> */}
       </div>
     </section>
   );

@@ -47,15 +47,14 @@ $themes: (
                 background: themed("hover");
             }
             &.danger{
+
                 &:hover{
                     background: rgba(212, 45, 45, 0.6);
                 }
                 .left-icon{
                     background: rgb(212, 45, 45);
                     svg{
-                        @include onDarkMode{
-                            fill: white;
-                        }
+                        fill: white;
                     }
                 }
             }

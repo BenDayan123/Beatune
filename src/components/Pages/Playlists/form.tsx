@@ -89,13 +89,13 @@ const PlaylistForm: React.FC = () => {
           <RadioInput
             value="public"
             title="Public"
-            onClick={() => setPrivacy((p) => !p)}
+            onClick={() => setPrivacy(true)}
             checked={isPublic}
           />
           <RadioInput
             value="private"
             title="Private"
-            onClick={() => setPrivacy((p) => !p)}
+            onClick={() => setPrivacy(false)}
             checked={!isPublic}
           />
         </RadioContainer>

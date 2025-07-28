@@ -12,6 +12,8 @@ interface Props {
   routes: RouteType[];
 }
 
+const DEFAULT_ROUTE = "albums";
+
 const NavBar: React.FC<Props> = ({ routes }) => {
   const [index, setIndex] = useState<(EventTarget & HTMLAnchorElement) | null>(
     null
@@ -21,7 +23,12 @@ const NavBar: React.FC<Props> = ({ routes }) => {
     <nav className="navbar-container">
       <div className="links">
         {routes.map((route, i) => (
-          <NavItem setIndex={setIndex} link={route} key={i} />
+          <NavItem
+            setIndex={setIndex}
+            link={route}
+            key={i}
+            isDefault={route.path === DEFAULT_ROUTE}
+          />
         ))}
 
         {index && (

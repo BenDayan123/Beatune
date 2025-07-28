@@ -35,7 +35,6 @@ const PlaylistPage: React.FC = () => {
       <ColorfulBanner
         color={color}
         headerRef={header}
-        visiblePrecent={100}
         info={{
           image: image ?? "",
           type: "Playlist",

@@ -21,12 +21,11 @@ export const NavGroup: React.FC<IGroup> = ({
   return (
     <div className="nav-group">
       {label && (
-        <div className="title-container">
+        <div className="title-container" onClick={() => toggle()}>
           <p className="groupTitle">{label}</p>
           {togglable && (
             <MdExpandLess
               className="expand-icon"
-              onClick={() => toggle()}
               style={{
                 transform: `rotate(${isClose ? "90" : "180"}deg)`,
               }}

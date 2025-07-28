@@ -6,6 +6,7 @@ import { ACTIONS, useMusicPlayer } from "../../../../hooks/useMusicPlayer";
 import { ISong } from "../../../../interfaces";
 import { useNavigate } from "react-router-dom";
 import { IoIosHeart, IoIosHeartDislike } from "react-icons/io";
+import { HiMiniQueueList } from "react-icons/hi2";
 import { useFavoriteTracks } from "../../../../api/tracks";
 // import { useDownload } from "../../../../hooks/useDownloader";
 
@@ -31,23 +32,24 @@ export const TrackContextMenu: React.FC<Props> = ({ track }) => {
       <MenuItem
         onClick={() =>
           dispatch({
-            type: ACTIONS.ADD_TO_END,
-            payload: { track },
-          })
-        }
-      >
-        <MdPlaylistAdd /> Push To End
-      </MenuItem>
-      <MenuItem
-        onClick={() =>
-          dispatch({
             type: ACTIONS.ADD_NEXT,
             payload: { track },
           })
         }
       >
-        <MdPlaylistAdd /> Add Next
+        <HiMiniQueueList /> Add First
       </MenuItem>
+      <MenuItem
+        onClick={() =>
+          dispatch({
+            type: ACTIONS.ADD_TO_END,
+            payload: { track },
+          })
+        }
+      >
+        <HiMiniQueueList style={{ rotate: "180deg" }} /> Add Last
+      </MenuItem>
+
       <SubMenu
         label={
           <>

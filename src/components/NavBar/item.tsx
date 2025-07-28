@@ -5,14 +5,21 @@ import { RouteType } from "./";
 interface Props {
   link: RouteType;
   setIndex: any;
+  isDefault?: boolean;
 }
 
-const NavItem: React.FC<Props> = ({ link, setIndex }) => {
+const NavItem: React.FC<Props> = ({ link, setIndex, isDefault = false }) => {
   const ref = useRef<any>();
   const url = useResolvedPath(link.path).pathname;
   const match = useMatch({
     path: url,
   });
+
+  useEffect(() => {
+    if (isDefault) {
+      setIndex(ref.current);
+    }
+  }, [isDefault]);
 
   useEffect(() => {
     Boolean(match) && setIndex(ref.current);
