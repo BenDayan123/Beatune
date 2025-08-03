@@ -1,5 +1,5 @@
 <p align="center">
-<img src="" alt="Typebot illustration" width="300px">
+<img src="https://github.com/user-attachments/assets/64c2cf15-b90b-4112-a780-4b49ae44fd7c" alt="Typebot illustration" width="300px">
 </p>
 <p align="center">
 Built upon React and TauriJS, this Spotify-inspired application enables users to seamlessly search, listen to songs, and create playlists, get lyrics across major desktop platforms
@@ -15,7 +15,7 @@ Built upon React and TauriJS, this Spotify-inspired application enables users to
 
 <p align="center">
     <img 
-        src="" 
+        src="https://github.com/user-attachments/assets/fe7481fb-0587-4f17-89b4-2d6a33c4a374" 
         style="width:90%;"
     />
 </p>
