@@ -19,9 +19,10 @@ $themes: (
     flex-direction: column;
     pointer-events: none;
     user-select: none;
+    text-align: center;
     padding: 1em;
     @include set_load_animation();
-    gap: 0.5em;
+    gap: 0.4em;
     @include themify($themes){
         #title{
             color: themed("color");
@@ -31,7 +32,7 @@ $themes: (
         }
     }
     .icon-container{
-        $size: 20em;
+        $size: max(20em,20vh);
         width: $size;
         height: $size;
         border-radius: 50%;
@@ -42,7 +43,6 @@ $themes: (
 
     }
     #title{
-        text-align: center;
         font-size: 2em;
     }
 }

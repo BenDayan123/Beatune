@@ -2,7 +2,7 @@ import React, { PropsWithChildren, createContext, useState } from "react";
 import { IDownload, IDownloadFunction, IDownloaderList } from "./types";
 import axios from "axios";
 import { generateUUID } from "../../utils/general";
-import * as fs from "@tauri-apps/api/fs";
+import * as fs from "@tauri-apps/plugin-fs";
 import { ISong } from "../../interfaces";
 import { appCacheDir } from "@tauri-apps/api/path";
 

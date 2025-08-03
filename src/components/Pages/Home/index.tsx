@@ -34,13 +34,14 @@ const HomePage: React.FC = () => {
         {recentTracks.map(({ data: track }) =>
           track ? (
             <ContextMenuWrapper
-              items={<TrackContextMenu track={track} key={track._id} />}
+              key={track._id}
+              items={<TrackContextMenu track={track} />}
             >
               <Card
                 imgUrl={track?.album.small_image}
                 title={track?.title}
                 description={"by " + track.artist?.name}
-                key={track._id}
+                key={"card-" + track._id}
                 onClick={() => {
                   dispatch({
                     type: ACTIONS.UPDATE,

@@ -11,10 +11,10 @@ rust-version = "1.59"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [build-dependencies]
-tauri-build = { version = "1.5", features = [] }
+tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "1.5", features = [ "window-set-fullscreen", "path-all", "fs-all", "window-show", "window-unminimize", "window-maximize", "window-unmaximize", "window-start-dragging", "window-minimize", "window-hide", "window-close", "system-tray", "shell-open"] }
+tauri = { version = "2", features = ["tray-icon"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 discord-rich-presence = "0.2.3"
@@ -22,9 +22,15 @@ lazy_static = "1.4.0"
 auto-launch = "0.5.0"
 rustc-serialize = "0.3.25"
 window-shadows = "0.2.2"
-tauri-plugin-autostart = { git = "https://github.com/tauri-apps/plugins-workspace", branch = "dev" }
+tauri-plugin-autostart = { version = "2" }
+tauri-plugin-fs = "2"
+tauri-plugin-shell = "2"
 
 [features]
 # this feature is used for production builds or when `devPath` points to the filesystem
 # DO NOT REMOVE!!
 custom-protocol = ["tauri/custom-protocol"]
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-autostart = "2"
+tauri-plugin-updater = "2"

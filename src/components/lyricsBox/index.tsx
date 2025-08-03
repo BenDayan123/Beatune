@@ -3,11 +3,11 @@ import { useColor } from "../../hooks/useColor";
 import { useMusicPlayer } from "../../hooks/useMusicPlayer";
 import { ImageShimmer } from "../Loading/shimmer/image";
 import SpinnerLoading from "../Loading/spinner";
-import "./style.scss";
 import { getLightness } from "../../utils/general";
 import { MdFullscreen, MdFullscreenExit } from "react-icons/md";
 import classNames from "classnames";
-import { getCurrent } from "@tauri-apps/api/window";
+import { getCurrentWindow } from "@tauri-apps/api/window";
+import "./style.scss";
 
 // interface Props {
 //   lyrics: string;
@@ -34,7 +34,7 @@ const LyricsBox: React.FC = () => {
   function toggleFullScreen() {
     setFullscreen((f) => {
       const toggle = !f;
-      getCurrent().setFullscreen(toggle);
+      window.isTauri && getCurrentWindow().setFullscreen(toggle);
       return toggle;
     });
   }

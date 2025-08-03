@@ -37,7 +37,7 @@ export const TrackContextMenu: React.FC<Props> = ({ track }) => {
           })
         }
       >
-        <HiMiniQueueList /> Add First
+        <HiMiniQueueList /> Add Next
       </MenuItem>
       <MenuItem
         onClick={() =>

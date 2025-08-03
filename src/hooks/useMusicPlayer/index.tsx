@@ -44,7 +44,8 @@ export const MusicPlayerProvider: React.FC<PropsWithChildren<any>> = ({
   function addRecentTrack(trackID: string) {
     setRecentPlayed((prev) => {
       recentlyPlayed.length === 6 && prev.splice(-1);
-      return [trackID, ...prev];
+      const filtered = prev.filter((id) => id !== trackID);
+      return [trackID, ...filtered];
     });
   }
 

@@ -62,7 +62,7 @@ const ArtistPage: React.FC = () => {
             type: (
               <>
                 <h3>Artist</h3>
-                {is_verified && <img src={VerifiedIcon} alt="verified" />}
+                {!is_verified && <img src={VerifiedIcon} alt="verified" />}
               </>
             ),
             title: name,

@@ -1,8 +1,10 @@
 import React from "react";
 import { MdClose } from "react-icons/md";
-import { appWindow } from "@tauri-apps/api/window";
+import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
 import { useTheme } from "../hooks/useTheme";
 import "./index.scss";
+
+const appWindow = window.isTauri ? getCurrentWebviewWindow() : null;
 
 const themes = {
   light: {
@@ -15,6 +17,7 @@ const themes = {
 
 const WindowBar: React.FC = () => {
   const { theme } = useTheme();
+  if (!appWindow) return null;
 
   return (
     <div

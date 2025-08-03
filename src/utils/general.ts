@@ -1,6 +1,5 @@
 const ENV: "development" | "production" = "development";
 
-// export const url = "https://beatune-backend.adaptable.app";
 export const url =
   ENV === "development"
     ? "http://localhost:4000"

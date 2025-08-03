@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { appLocalDataDir } from "@tauri-apps/api/path";
-import * as fs from "@tauri-apps/api/fs";
+import * as fs from "@tauri-apps/plugin-fs";
 import axios from "axios";
 
 export function useSaveLocal(songID: string) {

@@ -13,7 +13,7 @@ export const Option: React.FC<PropsWithChildren<Props>> = ({
   description,
   desktopOnly = false,
 }) => {
-  if (desktopOnly && !window.__TAURI_METADATA__) return <></>;
+  if (desktopOnly && !window.isTauri) return <></>;
   return (
     <div className="option">
       <div className="container">

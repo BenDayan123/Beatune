@@ -12,15 +12,15 @@ import { ACTIONS, useMusicPlayer } from "../../hooks/useMusicPlayer";
 import ErrorPage from "../Pages/Error";
 import { useFavoriteTracks } from "../../api/tracks";
 import Image from "../../assests/liked-songs.png";
-import "./style.scss";
 import { useAuth } from "../../hooks/useAuth";
+import "./style.scss";
 
 const LikedPlaylistPage: React.FC = () => {
   const [musicPlayer, dispatch] = useMusicPlayer();
   const { user } = useAuth();
   const { currentTrack } = musicPlayer;
   const header = useRef<HTMLElement>(null);
-  const { favoriteTracks, isLoading } = useFavoriteTracks();
+  const { favoriteTracks, isLoading, isSuccess } = useFavoriteTracks();
   const { color } = useColor(Image, 10);
 
   if (isLoading || !favoriteTracks) return <SpinnerLoading />;
@@ -39,7 +39,7 @@ const LikedPlaylistPage: React.FC = () => {
       />
       <div className="bottom-data">
         <Shadow color={color} />
-        {favoriteTracks.length === 0 ? (
+        {!isSuccess ? (
           <ErrorPage
             icon={MdSubscriptions}
             title="Favorite Playlist is empty..."

@@ -1,15 +1,13 @@
 // Prevents additional console window on Windows in release, DO NOT REMOVE!!
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
-
 #[macro_use]
 extern crate lazy_static;
 use discord_rich_presence::{activity, DiscordIpc, DiscordIpcClient};
 use serde::{Deserialize, Serialize};
 use std::error::Error;
 use std::sync::Mutex;
-use tauri::{Event, Manager, Window};
+use tauri::{Listener, Manager};
 use tauri_plugin_autostart::MacosLauncher;
-use window_shadows::set_shadow;
 
 lazy_static! {
     static ref SONG: Mutex<Song> = Mutex::new(Song {
@@ -35,21 +33,23 @@ pub struct Song {
 
 fn main() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_shell::init())
+        .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_autostart::init(
             MacosLauncher::LaunchAgent,
             Some(vec![]),
         ))
-        // .system_tray(make_tray())
         .setup(|app| {
-            let window: Window = app.get_window("main").unwrap();
-            set_shadow(&window, true).expect("Unsupported platform!");
+            let app_handle = app.handle();
+            let _window = app_handle.get_webview_window("main").unwrap();
             tauri::async_runtime::spawn(async move {
                 discord_rpc_update().expect("");
             });
 
-            app.listen_global("song-change", move |e: Event| {
+            app.handle().listen("song-change", move |e| {
                 let mut lock = SONG.lock().unwrap();
-                let payload = e.payload().unwrap();
+                let payload = e.payload();
                 let song = serde_json::from_str(payload);
                 match song {
                     Ok(s) => {

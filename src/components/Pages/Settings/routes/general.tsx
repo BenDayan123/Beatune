@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Switch from "../../../Switch";
-import { enable, isEnabled, disable } from "tauri-plugin-autostart-api";
+import { enable, isEnabled, disable } from "@tauri-apps/plugin-autostart";
 import { useLocalStorage } from "usehooks-ts";
 import { Option } from "../option";
 import { RadioInput, RadioContainer } from "../../../Inputs/Radio";
